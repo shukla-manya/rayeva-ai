@@ -1,0 +1,107 @@
+# ────────────────────────────────────────────
+# Dependencies
+# ────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# ────────────────────────────────────────────
+# Next.js
+# ────────────────────────────────────────────
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+
+# ────────────────────────────────────────────
+# Environment variables — never commit keys
+# ────────────────────────────────────────────
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+.env*.local
+
+# ────────────────────────────────────────────
+# Prisma — local DB files only, keep schema
+# ────────────────────────────────────────────
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-shm
+prisma/*.db-wal
+
+# ────────────────────────────────────────────
+# Logs
+# ────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ────────────────────────────────────────────
+# Testing
+# ────────────────────────────────────────────
+coverage/
+.nyc_output/
+*.lcov
+
+# ────────────────────────────────────────────
+# TypeScript
+# ────────────────────────────────────────────
+*.tsbuildinfo
+
+# ────────────────────────────────────────────
+# Package manager locks — keep only one
+# (keep package-lock.json if using npm)
+# ────────────────────────────────────────────
+yarn.lock
+pnpm-lock.yaml
+.pnpm-store/
+
+# ────────────────────────────────────────────
+# OS
+# ────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ────────────────────────────────────────────
+# IDE / Editor
+# ────────────────────────────────────────────
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swp
+*.swo
+.history/
+
+# ────────────────────────────────────────────
+# Vercel
+# ────────────────────────────────────────────
+.vercel/
+
+# ────────────────────────────────────────────
+# Misc
+# ────────────────────────────────────────────
+*.pem
+.cache/
+tmp/
+temp/

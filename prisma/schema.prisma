@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id                       String    @id @default(cuid())
+  name                     String
+  description              String?
+  primaryCategory          String
+  subCategory              String?
+  seoTags                  String
+  sustainabilityFilters   String
+  rawAiResponse            String?
+  plasticSavedPerUnitGrams Float?
+  carbonAvoidedPerUnitKg   Float?
+  isLocallySourced         Boolean?  @default(false)
+  createdAt                DateTime  @default(now())
+  updatedAt                DateTime  @updatedAt
+}
+
+model Order {
+  id               String    @id @default(cuid())
+  orderNumber      String    @unique
+  status           String
+  items            String
+  escalatedAt      DateTime?
+  escalationReason String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  impact           OrderImpact?
+}
+
+model OrderImpact {
+  id                   String   @id @default(cuid())
+  orderId              String   @unique
+  order                Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  plasticSavedGrams    Float
+  carbonAvoidedKg     Float
+  localSourcingSummary String
+  statement            String
+  rawAiResponse       String?
+  createdAt            DateTime @default(now())
+}
+
+model AiLog {
+  id             String   @id @default(cuid())
+  module         String
+  conversationId String?
+  prompt         String
+  response       String?
+  model          String?
+  tokensUsed     Int?
+  error          String?
+  createdAt      DateTime @default(now())
+}
+
+model Proposal {
+  id              String   @id @default(cuid())
+  title           String?
+  budgetLimit     Float
+  productMix      String
+  costBreakdown   String
+  impactSummary   String
+  rawAiResponse  String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}

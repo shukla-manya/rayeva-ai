@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sage-50: #f4f6f2;
+  --color-sage-100: #e5eadc;
+  --color-sage-200: #ccd5bc;
+  --color-sage-300: #a8b890;
+  --color-sage-400: #82966a;
+  --color-sage-500: #65794d;
+  --color-sage-600: #4f5f3d;
+  --color-sage-700: #404c32;
+  --color-sage-800: #353e2b;
+  --color-sage-900: #2e3526;
+  --color-earth-50: #faf8f5;
+  --color-earth-100: #f2ede5;
+  --color-earth-200: #e5d9c8;
+  --color-earth-300: #d4bea2;
+  --color-earth-400: #c19e75;
+  --color-earth-500: #b3865c;
+  --color-earth-600: #a6734d;
+  --color-earth-700: #8a5d41;
+  --color-earth-800: #714d3a;
+  --color-earth-900: #5d4032;
+  --color-forest-500: #2d5a3d;
+  --color-forest-600: #244a32;
+  --color-forest-700: #1b3a27;
+  --font-display: var(--font-display), serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --shadow-card: 0 4px 24px -4px rgb(45 90 61 / 0.06), 0 8px 16px -6px rgb(45 90 61 / 0.03);
+  --shadow-card-hover: 0 24px 48px -12px rgb(45 90 61 / 0.12), 0 12px 28px -8px rgb(45 90 61 / 0.06), 0 0 0 1px rgb(45 90 61 / 0.04);
+  --shadow-soft: 0 2px 15px -3px rgb(0 0 0 / 0.05), 0 4px 8px -2px rgb(0 0 0 / 0.03);
+  --shadow-glow: 0 0 40px -8px rgb(45 90 61 / 0.2);
+  --tracking-tightest: -0.04em;
+  --tracking-display: -0.02em;
+}
+
+:root {
+  --sage-400: #82966a;
+  --sage-500: #65794d;
+  --forest-500: #2d5a3d;
+  --forest-600: #244a32;
+  --earth-100: #f2ede5;
+  --earth-200: #e5d9c8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-earth-50 text-sage-900 antialiased;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
+}
+
+.bg-hero-mesh {
+  background-image: radial-gradient(ellipse 80% 60% at 50% 0%, rgb(45 90 61 / 0.06), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 40%, rgb(130 150 106 / 0.05), transparent 50%);
+}
+
+.card-hover {
+  @apply transition-all duration-300 ease-out;
+}
+.card-hover:hover {
+  @apply -translate-y-0.5;
+  box-shadow: 0 24px 48px -12px rgb(45 90 61 / 0.12), 0 12px 28px -8px rgb(45 90 61 / 0.06),
+    0 0 0 1px rgb(45 90 61 / 0.04);
+}
+
+.nav-link {
+  @apply relative text-sage-600 transition-colors duration-200 hover:text-forest-700;
+}
+.nav-link::after {
+  content: "";
+  @apply absolute left-0 bottom-[-2px] h-px w-0 bg-forest-500 transition-all duration-300;
+}
+.nav-link:hover::after {
+  @apply w-full;
+}
+
+.btn-primary {
+  @apply relative rounded-xl bg-forest-500 px-6 py-3 font-medium text-white shadow-card transition-all duration-300 overflow-hidden;
+}
+.btn-primary::before {
+  content: "";
+  @apply absolute inset-0 bg-gradient-to-b from-white/0 to-white/0 opacity-0 transition-opacity duration-300;
+}
+.btn-primary:hover {
+  @apply bg-forest-600 scale-[1.01] shadow-card-hover;
+}
+.btn-primary:hover::before {
+  @apply from-white/10 to-transparent opacity-100;
+}
+.btn-primary:active {
+  @apply scale-[0.99];
+}
+.btn-primary:focus-visible {
+  @apply outline-none ring-2 ring-forest-500/50 ring-offset-2 ring-offset-earth-50;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  @apply outline-none ring-2 ring-forest-500/30 ring-offset-2 ring-offset-earth-50;
+}
+.input-elegant {
+  @apply w-full rounded-xl border border-earth-200/80 bg-white/80 px-4 py-3 text-sage-900 placeholder:text-sage-400 transition-colors focus:border-forest-500/40 focus:bg-white;
+}
+
+.svg-hover path,
+.svg-hover circle {
+  @apply transition-all duration-300;
+}
+.card-hover:hover .svg-hover path,
+.card-hover:hover .svg-hover circle {
+  @apply opacity-100;
+}
+
+.section-label {
+  @apply text-xs font-medium uppercase tracking-widest text-sage-500;
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-forest-700 to-forest-600;
+}
+
+.stagger-1 { animation-delay: 50ms; }
+.stagger-2 { animation-delay: 100ms; }
+.stagger-3 { animation-delay: 150ms; }
+.stagger-4 { animation-delay: 200ms; }
+.stagger-5 { animation-delay: 250ms; }
